@@ -1,0 +1,20 @@
+# Shows "Pay with crypto or mobile money" on the Thank you page and on the order status page of orders placed with
+# the KemyPay payment method. The button opens the signed payment link served by the app.
+api_version = "2026-10"
+
+[[extensions]]
+name = "KemyPay payment link"
+handle = "kemypay-payment-link"
+type = "ui_extension"
+
+  [[extensions.targeting]]
+  module = "./src/ThankYou.jsx"
+  target = "purchase.thank-you.block.render"
+
+  [[extensions.targeting]]
+  module = "./src/OrderStatus.jsx"
+  target = "customer-account.order-status.block.render"
+
+  [extensions.capabilities]
+  # Needed to call the app backend (fetch). Enable "network access" for the app in the Partner Dashboard first.
+  network_access = true

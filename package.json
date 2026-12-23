@@ -1,0 +1,40 @@
+{
+  "name": "kemypay-shopify",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Official KemyPay app for Shopify: get paid in crypto by customers anywhere in the world, and by mobile money where that is how they pay. After checkout with the KemyPay payment method, the customer gets a secure payment link (Thank you page, order status page, e-mail); the order is marked paid from a verified KemyPay webhook.",
+  "keywords": [
+    "kemypay",
+    "shopify",
+    "shopify-app",
+    "payments",
+    "crypto",
+    "usdt",
+    "usdc",
+    "mobile-money"
+  ],
+  "homepage": "https://kemypay.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kemypay/kemypay-shopify.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Kemypay/kemypay-shopify/issues",
+    "email": "hi@kemypay.com"
+  },
+  "author": "KemyPay Team <hi@kemypay.com>",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/",
+    "example": "node examples/simulate-order.js"
+  },
+  "dependencies": {
+    "@kemypay/node": "^0.1.1"
+  }
+}

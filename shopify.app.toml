@@ -1,8 +1,8 @@
 # KemyPay for Shopify — app configuration (Shopify CLI: `shopify app config link`, then `shopify app deploy`).
-# Replace the placeholders with the values of YOUR app (Partner Dashboard / Dev Dashboard). Never commit secrets here.
-client_id = "REPLACE_WITH_YOUR_CLIENT_ID"
+# Official KemyPay app (hosted by KemyPay). To host your own copy, replace client_id and the URLs with those of YOUR app. Never commit secrets here.
+client_id = "cc56a033a0994d672fba39932d989d02"
 name = "KemyPay"
-application_url = "https://kemypay-shopify.example.com/"
+application_url = "https://shopify.kemypay.com/"
 embedded = false
 
 [access_scopes]
@@ -10,16 +10,16 @@ embedded = false
 scopes = "read_orders,write_orders"
 
 [auth]
-redirect_urls = ["https://kemypay-shopify.example.com/auth/callback"]
+redirect_urls = ["https://shopify.kemypay.com/auth/callback"]
 
 [webhooks]
 api_version = "2026-10"
 
   [[webhooks.subscriptions]]
   topics = ["orders/create", "app/uninstalled"]
-  uri = "https://kemypay-shopify.example.com/webhooks/shopify"
+  uri = "https://shopify.kemypay.com/webhooks/shopify"
 
   # Mandatory for apps listed on the Shopify App Store.
   [[webhooks.subscriptions]]
   compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
-  uri = "https://kemypay-shopify.example.com/webhooks/shopify"
+  uri = "https://shopify.kemypay.com/webhooks/shopify"

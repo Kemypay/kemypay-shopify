@@ -1,0 +1,50 @@
+# KemyPay app for Shopify on GitLab CI: tests (with a real PostgreSQL), then the server image in the project's
+# container registry: <short commit> (always) and main (default branch). Deployment is not done here.
+
+stages:
+  - tests
+  - image
+
+variables:
+  DOCKER_TLS_CERTDIR: "/certs"
+  IMAGE: "$CI_REGISTRY_IMAGE"
+
+tests:
+  stage: tests
+  image: node:24.24.0-alpine
+  services:
+    - name: postgres:16.6-alpine
+      alias: postgres
+  variables:
+    POSTGRES_PASSWORD: test
+    POSTGRES_DB: shopify
+    KEMYPAY_SHOPIFY_TEST_DATABASE_URL: postgres://postgres:test@postgres:5432/shopify
+  script:
+    - apk add --no-cache git >/dev/null
+    - npm ci --no-audit --no-fund
+    - npm test
+  rules:
+    - if: $CI_COMMIT_BRANCH
+
+image:
+  stage: image
+  image: docker:27.5
+  services:
+    - docker:27.5-dind
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+  script:
+    - docker build --pull --label "org.opencontainers.image.revision=$CI_COMMIT_SHA" -t "$IMAGE:$CI_COMMIT_SHORT_SHA" .
+    - docker run -d --name essai -e SHOPIFY_API_KEY=x -e SHOPIFY_API_SECRET=y -e APP_URL=https://shopify.kemypay.com
+      -e KEMYPAY_SHOPIFY_STORE_KEY=essai-essai-essai-essai-essai-essai-1234 "$IMAGE:$CI_COMMIT_SHORT_SHA"
+    - sleep 3
+    - docker exec essai wget -q -O - http://127.0.0.1:8080/healthz
+    - docker push "$IMAGE:$CI_COMMIT_SHORT_SHA"
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then
+        docker tag "$IMAGE:$CI_COMMIT_SHORT_SHA" "$IMAGE:main"
+        docker push "$IMAGE:main"
+      fi
+    - 'echo "Image ready: $IMAGE:$CI_COMMIT_SHORT_SHA"'
+  rules:
+    - if: $CI_COMMIT_BRANCH

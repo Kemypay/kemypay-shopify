@@ -4,7 +4,7 @@
 
 - PostgreSQL store (`KEMYPAY_SHOPIFY_DATABASE_URL`): run the app on several servers at once. Shop records (Shopify
   token, KemyPay keys) are encrypted before they reach the database; webhooks are handled once across all servers.
-- Docker image of the server (`ghcr.io/kemypay/kemypay-shopify`), health check on `/healthz`.
+- `Dockerfile` for the server, health check on `/healthz`.
 - Official KemyPay app: client id and `https://shopify.kemypay.com` in `shopify.app.toml`.
 
 ## 0.1.0 — 2026-12-23

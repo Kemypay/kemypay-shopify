@@ -1,10 +1,9 @@
-# Tests (with a real PostgreSQL for the database store), then the server image on GitHub Container Registry.
+# Tests, with a real PostgreSQL for the database store. The server image is built by the KemyPay team's own CI.
 name: CI
 
 on:
   push:
     branches: [main]
-    tags: ['v*']
   pull_request:
 
 permissions:
@@ -33,25 +32,3 @@ jobs:
         env:
           KEMYPAY_SHOPIFY_TEST_DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/shopify
 
-  image:
-    needs: test
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push ghcr.io/kemypay/kemypay-shopify:<commit> (and :<version> on a tag)
-        run: |
-          IMAGE=ghcr.io/kemypay/kemypay-shopify
-          SHA=$(git rev-parse --short=8 HEAD)
-          TAGS="-t $IMAGE:$SHA"
-          case "$GITHUB_REF" in refs/tags/v*) TAGS="$TAGS -t $IMAGE:${GITHUB_REF#refs/tags/v}";; esac
-          docker build $TAGS .
-          docker push --all-tags $IMAGE

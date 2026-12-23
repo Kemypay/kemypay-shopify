@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, extname, join, relative } from 'node:path';
@@ -48,6 +49,7 @@ describe('repository', () => {
   });
 
   it('keeps OPEN_QUESTIONS.md out of Git', () => {
-    assert.match(readFileSync(join(root, '.git', 'info', 'exclude'), 'utf8'), /OPEN_QUESTIONS\.md/);
+    // Internal notes are never tracked (works in a fresh clone too, where .git/info/exclude is empty).
+    assert.equal(execFileSync('git', ['ls-files', 'OPEN_QUESTIONS.md'], { cwd: root, encoding: 'utf8' }).trim(), '');
   });
 });

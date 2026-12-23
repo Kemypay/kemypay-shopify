@@ -1,0 +1,11 @@
+node_modules
+data
+test
+examples
+docs
+extensions
+.git
+.github
+*.md
+!package.json
+.env*

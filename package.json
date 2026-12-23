@@ -1,6 +1,6 @@
 {
   "name": "kemypay-shopify",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Official KemyPay app for Shopify: get paid in crypto by customers anywhere in the world, and by mobile money where that is how they pay. After checkout with the KemyPay payment method, the customer gets a secure payment link (Thank you page, order status page, e-mail); the order is marked paid from a verified KemyPay webhook.",
   "keywords": [
@@ -35,6 +35,7 @@
     "example": "node examples/simulate-order.js"
   },
   "dependencies": {
-    "@kemypay/node": "^0.1.1"
+    "@kemypay/node": "^0.1.1",
+    "pg": "^8.23.1"
   }
 }

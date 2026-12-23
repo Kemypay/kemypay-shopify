@@ -58,6 +58,9 @@ extension is deployed with the [Shopify CLI](https://shopify.dev/docs/api/shopif
    SHOPIFY_API_KEY=… SHOPIFY_API_SECRET=… APP_URL=https://kemypay-shopify.example.com \
    KEMYPAY_SHOPIFY_STORE_KEY="$(openssl rand -hex 32)" npm start
    ```
+   Keys and tokens are stored encrypted in a local file (one server). To run several servers, add
+   `KEMYPAY_SHOPIFY_DATABASE_URL=postgres://…` (and `KEMYPAY_SHOPIFY_DATABASE_CA` with the PEM of your database CA):
+   the app creates its tables on start. A Docker image is published as `ghcr.io/kemypay/kemypay-shopify`.
 3. In Shopify: **Settings → Payments → Manual payment methods → Create custom payment method**, named
    `Crypto or mobile money (KemyPay)`.
 4. Install the app on the store; on its settings page paste your KemyPay **secret key** (`sk_test_…`) and the
